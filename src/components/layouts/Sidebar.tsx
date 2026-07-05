@@ -1,12 +1,14 @@
 'use client';
 import Link from 'next/link';
-import { Flower, Flower2Icon, LayoutDashboard } from 'lucide-react';
+import { Flower, Flower2Icon, LayoutDashboard, ReceiptText } from 'lucide-react';
 import { IMenu } from '../menu/admin.menu';
 
 const navItems = [
   { to: '/admin', icon: <LayoutDashboard />, label: 'Dashboard' },
   { to: '/admin/bunga', icon: <Flower />, label: 'Bunga' },
   { to: '/admin/jenis', icon: <Flower2Icon />, label: 'jenis' },
+  { to: "/admin/transaksi", icon: <ReceiptText /> , label: "Transaksi" },
+
 ];
 
 export default function Sidebar({ isOpen, ListMenu, collapsed, onClose }: { isOpen: boolean; ListMenu: IMenu[]; collapsed: boolean; onClose: () => void }) {

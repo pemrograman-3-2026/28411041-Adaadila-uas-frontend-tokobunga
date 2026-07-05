@@ -40,7 +40,7 @@ export default function AdminTransaksiPage() {
             type="button"
             className="btn btn-primary"
           >
-            Tambah Transaksi 
+            Tambah Transaksi
           </button>
         </Link>
       </div>
@@ -61,7 +61,7 @@ export default function AdminTransaksiPage() {
           {transaksi.map((item) => {
             return (
               <tr key={item.id}>
-                <td>{item.id}</td> 
+                <td>{item.id}</td>
                 <td>{item.userId}</td>
                 <td>{item.bungaId}</td>
                 <td>{item.qty}</td>

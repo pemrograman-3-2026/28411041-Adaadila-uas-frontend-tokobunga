@@ -12,7 +12,7 @@ export default function AdminCreateBungaPage() {
   const [deskripsi, setDeskripsi] = useState('');
   const [gambar, setGambar] = useState<File | null>(null);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     try {
       const formData = new FormData();
@@ -27,6 +27,7 @@ export default function AdminCreateBungaPage() {
       }
 
       formData.append('gambar', gambar);
+      
       const res = await api.post('bunga/create', formData);
       showToast(res.data.message, 'success');
       router.push('/admin/bunga');

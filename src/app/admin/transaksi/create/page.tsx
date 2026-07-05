@@ -11,7 +11,7 @@ export default function AdminCreateTransaksiPage() {
   const [qty, setQty] = useState(0);
   const [status, setStatus] = useState(' ');
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     try {
       const data = {
@@ -73,9 +73,9 @@ export default function AdminCreateTransaksiPage() {
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
               >
-                <option value="PENDING">Pending</option>
-                <option value="SUCCESS">Succes</option>
-                <option value="FAILED">FAILED</option>
+                <option value="Pending">Pending</option>
+                <option value="Success">Success</option>
+                <option value="Failed">Failed</option>
               </select>
             </div>
 

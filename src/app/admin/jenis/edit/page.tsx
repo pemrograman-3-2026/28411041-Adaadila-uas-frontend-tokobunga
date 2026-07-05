@@ -13,20 +13,23 @@ export default function EditJenisPage() {
   const searchParams = useSearchParams();
   const id = searchParams.get('id');
 
-  useEffect(() => {
+  const ambilDataJenis = async () => {
     if (id) {
-      api
-        .get(`jenis/get/${id}`)
-        .then((res) => {
-          if (res.data && res.data.nama_jenis) {
-            setNamaJenis(res.data.nama_jenis);
-          }
-        })
-        .catch((err) => console.log(err));
+      try {
+        const res = await api.get(`jenis/get/${id}`);
+        if (res.data && res.data.nama_jenis) {
+          setNamaJenis(res.data.nama_jenis);
+        }
+      } catch (error) {
+        console.log(error);
+      }
     }
-  }, [id]);
+  };
+  useEffect(() => {
+    ambilDataJenis();
+  }, []);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     try {
       const res = await api.put(`jenis/update/${id}`, {
